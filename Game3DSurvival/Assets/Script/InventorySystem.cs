@@ -17,7 +17,7 @@ public class InventorySystem : MonoBehaviour
     public Text itemInfoUI_itemFunctionality;
     [Header("Inventory Slots")]
     [SerializeField] private List<GameObject> slotList = new List<GameObject>();
-    private Dictionary<string, int> itemList;// = new Dictionary<string, int>();
+    private Dictionary<string, int> itemList = new Dictionary<string, int>();
     [SerializeField] private GameObject itemToAdd;
     [SerializeField] private GameObject whatIsSlotEquip;
     public bool isOpen;
@@ -43,7 +43,14 @@ public class InventorySystem : MonoBehaviour
     {
         isOpen = false;
         PopulateSlotList();
-        PopulateItemList();
+        foreach (GameObject slot in slotList)
+        {
+            if (slot.transform.childCount > 0)
+            {
+                string itemName = slot.transform.GetChild(0).name.Replace("(Clone)", "").Trim();
+                AddItemToList(itemName);
+            }
+        }
     }
 
     public void PopulateItemList()
@@ -57,7 +64,6 @@ public class InventorySystem : MonoBehaviour
                 AddItemToList(itemName);
             }
         }
-
         CraftingSystem.Instance.RefreshNeededItem();
     }
 
@@ -191,6 +197,5 @@ public class InventorySystem : MonoBehaviour
     {
         Vector3 dropPosition = PlayerStateSystem.Instance.playerBody.transform.position + PlayerStateSystem.Instance.playerBody.transform.forward * PlayerStateSystem.Instance.dropDistance;
         Addressables.InstantiateAsync(itemName + "_Addr", dropPosition, Quaternion.identity);
-        Debug.Log("Dropped " + itemName + " to the world at " + dropPosition);
     }
 }

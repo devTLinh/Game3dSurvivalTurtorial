@@ -10,6 +10,8 @@ public class EquipSystem : MonoBehaviour
     //UI
     public GameObject equipSlotPanel;
     public GameObject numbersHolder;
+    public GameObject toolHolder;
+    public GameObject selectedItemModel;
     public List<GameObject> equipSlotList = new List<GameObject>();
 
     public int selectedSlot = -1;
@@ -108,6 +110,10 @@ public class EquipSystem : MonoBehaviour
             {
                 numbersHolder.transform.GetChild(selectedSlot - 1).Find("Text").GetComponent<Text>().color = Color.gray;
                 selectedItem.GetComponent<InventoryItem>().SetDragDrop(true);
+                if(selectedItemModel != null)
+                {
+                    DestroyImmediate(selectedItemModel);
+                }
             }
             if(selectedSlot != number)
             {
@@ -116,13 +122,25 @@ public class EquipSystem : MonoBehaviour
                 selectedItem = GetSelectedItem();
                 //selectedItem.GetComponent<InventoryItem>().isSelected = true;
                 selectedItem.GetComponent<InventoryItem>().SetDragDrop(false);
+                SetEquippedModel();
             }
             else
             {
                 selectedSlot = -1;
+                DestroyImmediate(selectedItemModel);
+                selectedItemModel = null;
             }
         }
         
+    }
+    private void SetEquippedModel()
+    {
+        string itemName = selectedItem.name.Replace("(Clone)", "").Trim();
+        selectedItemModel = Instantiate(Resources.Load<GameObject>(itemName + "_Model"), toolHolder.transform);
+        selectedItemModel.transform.SetParent(toolHolder.transform);
+        selectedItemModel.transform.localPosition = new Vector3(1.5f, -0.5f, 0.65f);
+        selectedItemModel.transform.localRotation = Quaternion.Euler(130, 0, 130);
+        selectedItemModel.transform.localScale = Vector3.one * 2f;
     }
     public GameObject GetSelectedItem()
     {

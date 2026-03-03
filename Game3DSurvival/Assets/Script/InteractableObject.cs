@@ -8,7 +8,7 @@ public class InteractableObject : MonoBehaviour
     public bool playerInRange = false;
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0) && playerInRange && SelectionManager.instance.onTarget && SelectionManager.instance.selectedObject == gameObject)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && playerInRange && SelectionManager.Instance.onTarget && SelectionManager.Instance.selectedObject == gameObject)
         {
             if(!InventorySystem.Instance.CheckIfFull())
             {

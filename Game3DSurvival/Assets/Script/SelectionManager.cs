@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class SelectionManager : MonoBehaviour
 {
-    public static SelectionManager instance { get; set; }
+    public static SelectionManager Instance { get; set; }
     [SerializeField] private GameObject interaction_Info_UI;
     public Text interaction_text;
     public GameObject selectedObject;
@@ -14,13 +14,13 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private GameObject CenterDot, HandMouseDot;
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
         }
         else
         {
-            instance = this;
+            Instance = this;
         }
     }
     private void Start()
