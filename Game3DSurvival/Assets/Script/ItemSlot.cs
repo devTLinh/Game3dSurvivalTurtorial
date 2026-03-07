@@ -31,11 +31,10 @@ public class ItemSlot : MonoBehaviour, IDropHandler
         //if there is not item already then set our item.
         if (!Item)
         {
-
-            DragDrop.itemBeingDragged.transform.SetParent(transform);
-            DragDrop.itemBeingDragged.transform.localPosition = new Vector2(0, 0);
             if (DragDrop.itemBeingDragged.GetComponent<InventoryItem>().isEquippable)
             {
+                DragDrop.itemBeingDragged.transform.SetParent(transform);
+                DragDrop.itemBeingDragged.transform.localPosition = new Vector2(0, 0);
                 if (transform.CompareTag("QuickSlot"))
                 {
                     DragDrop.itemBeingDragged.GetComponent<InventoryItem>().isInsideQuickSlot = true;
@@ -47,7 +46,14 @@ public class ItemSlot : MonoBehaviour, IDropHandler
                     InventorySystem.Instance.PopulateItemList();
                 }
             }
-
+            else
+            {
+                if (transform.CompareTag("Slot"))
+                {
+                    DragDrop.itemBeingDragged.transform.SetParent(transform);
+                    DragDrop.itemBeingDragged.transform.localPosition = new Vector2(0, 0);
+                }
+            }
         }
 
 

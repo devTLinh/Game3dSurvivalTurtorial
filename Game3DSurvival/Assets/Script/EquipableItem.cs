@@ -4,7 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class EquipableItem : MonoBehaviour
 {
-    public Animator animator;
+    [SerializeField] private Animator animator;
+    [SerializeField] private int damage;
     // Start is called before the first frame update
     void Start()
     {
@@ -17,6 +18,14 @@ public class EquipableItem : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && !InventorySystem.Instance.isOpen && !CraftingSystem.Instance.isOpen && !SelectionManager.Instance.onTarget)
         {
             animator.SetTrigger("hit");
+        }
+    }
+    public void Hit()
+    {
+        if (SelectionManager.Instance.selectedTree)
+        {
+            Debug.Log("Hit tree");
+            SelectionManager.Instance.selectedTree.GetComponent<ChoppableTree>().GetHit(damage);
         }
     }
 }

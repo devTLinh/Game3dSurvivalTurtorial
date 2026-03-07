@@ -12,6 +12,8 @@ public class SelectionManager : MonoBehaviour
     public GameObject selectedObject;
     public bool onTarget;
     [SerializeField] private GameObject CenterDot, HandMouseDot;
+    public GameObject selectedTree;
+    public GameObject chopHolder;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -35,7 +37,24 @@ public class SelectionManager : MonoBehaviour
         if (Physics.Raycast(ray, out hit))
         {
             var selectionTransform = hit.transform;
-            var interactable = selectionTransform.GetComponent<InteractableObject>();
+            InteractableObject interactable = selectionTransform.GetComponent<InteractableObject>();
+            ChoppableTree choppableTree = selectionTransform.GetComponent<ChoppableTree>();
+            if (choppableTree && choppableTree.playerInRange )
+            {
+                choppableTree.canBeChopped = true;
+                selectedTree = choppableTree.gameObject;
+                chopHolder.SetActive(true);
+            }
+            else
+            {
+                if (selectedTree)
+                {
+                    selectedTree.GetComponent<ChoppableTree>().canBeChopped = false;
+                    selectedTree = null;
+                    
+                }
+                chopHolder.SetActive(false);
+            }
             if (interactable && interactable.playerInRange && interactable.CompareTag("Pickable"))
             {
                 onTarget = true;
@@ -60,6 +79,12 @@ public class SelectionManager : MonoBehaviour
             interaction_Info_UI.SetActive(false);
             HandMouseDot.SetActive(false);
             CenterDot.SetActive(true);
+            //if (selectedTree)
+            //{
+            //    selectedTree.GetComponent<ChoppableTree>().canBeChopped = false;
+            //    selectedTree = null;
+            //}
+            //chopHolder.SetActive(false);
         }
     }
 }

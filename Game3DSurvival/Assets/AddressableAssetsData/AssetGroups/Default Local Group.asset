@@ -22,6 +22,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee1d610a7b8de954c8240dee7d439cc8
+    m_Address: Log_Addr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eea9bf4a535acd040a60a284be5ef03c
     m_Address: Stick_Addr
     m_ReadOnly: 0

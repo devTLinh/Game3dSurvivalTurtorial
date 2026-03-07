@@ -121,6 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 0}
+  damage: 1
 --- !u!95 &6688508748554844041
 Animator:
   serializedVersion: 5
